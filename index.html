@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asteroid Arena</title>
+    <meta name="description" content="Classic Asteroids reimagined with neon vector graphics, rotation-thrust physics, UFO AI, power-ups, and retro Web Audio synthesis" />
+    <meta name="theme-color" content="#000011" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000011;
+      }
+
+      #game-canvas {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        image-rendering: pixelated;
+        cursor: none;
+      }
+
+      #loading {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000011;
+        color: #00d4ff;
+        font-family: 'Courier New', monospace;
+        font-size: 1.5rem;
+        letter-spacing: 0.3em;
+        z-index: 10;
+        transition: opacity 0.5s ease;
+      }
+
+      #loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.3; }
+      }
+
+      #loading span {
+        animation: pulse 1.2s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading"><span>INITIALIZING...</span></div>
+    <canvas id="game-canvas"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
